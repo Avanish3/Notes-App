@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notebook — Avanish</title>
+  <meta name="description" content="A clean, mobile-first notes app that saves locally. Built with HTML, CSS, and JS.">
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Notebook <span class="badge">Saves Locally</span></h1>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search notes…">
+        <button id="newNote" class="primary">+ New</button>
+        <button id="exportBtn" class="ghost">Export JSON</button>
+        <button id="importBtn" class="ghost">Import</button>
+        <button id="quoteBtn" class="ghost" title="Insert a random quote">Quote ✨</button>
+        <button id="clearAll" class="danger" title="Delete all notes">Clear</button>
+      </div>
+    </header>
+
+    <section id="list" class="grid" aria-live="polite"></section>
+    <div id="emptyState" class="empty" hidden>
+      No notes yet. Tap <b>+ New</b> to create your first note. All data stays in your browser (LocalStorage).
+    </div>
+
+    <footer>
+      <div>
+        Built by Avanish Kumar · Frontend: HTML/CSS/JS · Storage: LocalStorage · API via Netlify Function
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <dialog id="modal">
+    <form method="dialog">
+      <div class="modal-head">
+        <div class="row" style="flex:1">
+          <input id="titleInput" placeholder="Note title">
+        </div>
+        <button id="closeModal" class="ghost" value="close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <textarea id="contentInput" placeholder="Type your note…"></textarea>
+        </div>
+        <div class="row">
+          <input id="tagsInput" placeholder="Tags (comma separated)">
+          <label style="display:flex; align-items:center; gap:8px;">
+            Pin <input id="pinInput" type="checkbox" aria-label="Pin note">
+          </label>
+        </div>
+        <div class="colors">
+          <span style="font-size:13px; opacity:.8">Label:</span>
+          <div class="color-dot" data-color="#2dd4bf" style="background:#2dd4bf"></div>
+          <div class="color-dot" data-color="#a78bfa" style="background:#a78bfa"></div>
+          <div class="color-dot" data-color="#f59e0b" style="background:#f59e0b"></div>
+          <div class="color-dot" data-color="#ef4444" style="background:#ef4444"></div>
+          <div class="color-dot" data-color="#22c55e" style="background:#22c55e"></div>
+          <input id="colorInput" type="hidden">
+        </div>
+        <div id="quoteBox" class="quote" hidden></div>
+      </div>
+      <div class="modal-actions">
+        <div class="note-actions">
+          <button id="deleteBtn" class="danger" type="button">Delete</button>
+        </div>
+        <div class="note-actions">
+          <button id="saveBtn" class="primary">Save</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="fileInput" type="file" accept="application/json" hidden />
+
+  <!-- index.JS -->
+  <script src="index.js"></script>
+</body>
+</html>
